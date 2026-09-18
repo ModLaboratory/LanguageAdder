@@ -71,6 +71,7 @@ The translation file for your custom language. This file should contain key-valu
 
 ```json
 {
+  "Base Language": "English",
   "None": "STRMISS",
   "BackButton": "Back",
   "AvailableGamesLabel": "Available Games",
@@ -91,9 +92,10 @@ The translation file for your custom language. This file should contain key-valu
 
 #### Description
 
+- Field `Base Languages`: The vanilla language used to spoof the game (and some mods) into thinking it is using. (Acceptable values: `English, Latam, Brazilian, Portuguese, Korean, Russian, Dutch, Filipino, French, German, Italian, Japanese, Spanish, SChinese, TChinese, Irish`)
 - Keys correspond to the game's internal member names, so don't edit them or the corresponding translations would not be found.
 - Values are your translations.
-- If a string is not found in your translation file, the game will use the English fallback.
+- If a string is not found in your translation file, it will use English as a fallback.
 
 --------
 
@@ -221,6 +223,7 @@ Configuration used to replace the texts that are hard-coded in the game, which y
 
 - You can press `F1` to generate an example language file of the current game language.
 - You can press `F2` to reload the configuration of custom languages.
+- You can press `F3` to supplement the missing items in the translation file automatically (such as newly added translation items after the game updates).
 - The custom language setting will be saved for automatically applying the custom language on the next modded gaming session.
 - Language folders starting with `@` will be ignored by the mod.
 - Legacy custom language registry configurations will be automatically migrated to the new format. If you're interested in `Languages.json.old`, you can reference `Legacy Configuration Usage` part.

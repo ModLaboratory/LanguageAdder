@@ -91,6 +91,7 @@ D:\Games\Among Us\
 
 #### 说明
 
+- 字段 `Base Languages`: 向游戏（以及一些模组）伪装正在使用的原版语言。（可接受的值：`English, Latam, Brazilian, Portuguese, Korean, Russian, Dutch, Filipino, French, German, Italian, Japanese, Spanish, SChinese, TChinese, Irish`）
 - 键对应游戏内部成员名称，因此请勿编辑它们，否则将无法被找到对应的翻译。
 - 值为你所翻译的文本。
 - 如果在你的翻译文件中找不到某个字符串，游戏将回退使用英文。
@@ -221,6 +222,7 @@ D:\Games\Among Us\
 
 - 你可以按 `F1` 键生成当前游戏语言的示例语言文件。
 - 你可以按 `F2` 键重新加载自定义语言的配置。
+- 你可以按 `F3` 键自动补全翻译文件中缺失的条目（例如游戏更新添加了一些翻译条目）。
 - 自定义语言设置会被保存，以便在下次安装了该模组的游戏会话中自动应用该自定义语言。
 - 以 `@` 开头的语言文件夹会被模组忽略。
 - 旧版自定义语言注册配置将自动迁移至新格式。如果你对 `Languages.json.old` 感兴趣，可参考`旧版配置文件使用方法`部分。
