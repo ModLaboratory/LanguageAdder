@@ -92,7 +92,7 @@ The translation file for your custom language. This file should contain key-valu
 
 #### Description
 
-- Field `Base Languages`: The vanilla language used to spoof the game (and some mods) into thinking it is using. (Acceptable values: `English, Latam, Brazilian, Portuguese, Korean, Russian, Dutch, Filipino, French, German, Italian, Japanese, Spanish, SChinese, TChinese, Irish`)
+- Field `Base Language`: The vanilla language used to spoof the game (and some mods) into thinking it is using. (Acceptable values: `English, Latam, Brazilian, Portuguese, Korean, Russian, Dutch, Filipino, French, German, Italian, Japanese, Spanish, SChinese, TChinese, Irish`)
 - Keys correspond to the game's internal member names, so don't edit them or the corresponding translations would not be found.
 - Values are your translations.
 - If a string is not found in your translation file, it will use English as a fallback.
