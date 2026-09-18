@@ -91,7 +91,7 @@ D:\Games\Among Us\
 
 #### 说明
 
-- 字段 `Base Languages`: 向游戏（以及一些模组）伪装正在使用的原版语言。（可接受的值：`English, Latam, Brazilian, Portuguese, Korean, Russian, Dutch, Filipino, French, German, Italian, Japanese, Spanish, SChinese, TChinese, Irish`）
+- 字段 `Base Language`: 向游戏（以及一些模组）伪装正在使用的原版语言。（可接受的值：`English, Latam, Brazilian, Portuguese, Korean, Russian, Dutch, Filipino, French, German, Italian, Japanese, Spanish, SChinese, TChinese, Irish`）
 - 键对应游戏内部成员名称，因此请勿编辑它们，否则将无法被找到对应的翻译。
 - 值为你所翻译的文本。
 - 如果在你的翻译文件中找不到某个字符串，游戏将回退使用英文。
