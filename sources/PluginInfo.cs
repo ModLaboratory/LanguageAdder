@@ -6,7 +6,7 @@ namespace LanguageAdder
     {
         public const string PLUGIN_GUID = "cn.modlaboratory.languageadder";
         public const string PLUGIN_NAME = "LanguageAdder";
-        public const string PLUGIN_VERSION = "1.4.3";
+        public const string PLUGIN_VERSION = "1.4.4";
 
         public static readonly Version ModVersion = new(PLUGIN_VERSION);
     }

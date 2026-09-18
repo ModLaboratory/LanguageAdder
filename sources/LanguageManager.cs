@@ -1,5 +1,4 @@
-﻿#pragma warning disable CS0618
-using HarmonyLib;
+﻿using HarmonyLib;
 using Il2CppSystem.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -43,6 +42,7 @@ namespace LanguageAdder
 
         private const string JsonMemberVersionName = "version";
         private const string JsonMemberLastLanguageName = "lastLanguage";
+        private const string JsonMemberBaseLanguageName = "Base Language";
 
         public static void RecordLastCustomLanguage(CustomLanguage language)
         {
@@ -106,6 +106,8 @@ namespace LanguageAdder
         public static void GenerateCurrentLanguageExampleFile()
         {
             var jsonRoot = new JObject();
+
+            jsonRoot[JsonMemberBaseLanguageName] = TranslationController.Instance.currentLanguage.languageID.ToString();
 
             foreach (var stringName in Enum.GetValues<StringNames>())
             {
@@ -351,11 +353,11 @@ namespace LanguageAdder
             if (!wasUsingCustomLanguage)
                 cachedLanguage = CurrentGameLanguage;
 
-            var fullTranslations = File.ReadAllText(CurrentCustomLanguage.TranslationFilePath);
+            var fullTranslation = File.ReadAllText(CurrentCustomLanguage.TranslationFilePath);
 
             try
             {
-                LanguageRoot = JObject.Parse(fullTranslations);
+                LanguageRoot = JObject.Parse(fullTranslation);
             }
             catch (Exception e)
             {
@@ -366,6 +368,18 @@ namespace LanguageAdder
                 DisplayPopup(FormatErrorMessage(ModConstants.TranslationDataFileName));
 
                 return false;
+            }
+
+            var baseLanguage = SupportedLangs.English;
+            var baseLanguageMember = LanguageRoot[JsonMemberBaseLanguageName];
+            var providedBaseLanguage = baseLanguageMember != null;
+
+            if (providedBaseLanguage)
+            {
+                if (!Enum.TryParse(baseLanguageMember.ToString(), out baseLanguage)) // default(SupportedLangs) == SupportedLangs.English
+                    Main.Logger.LogError($"Invalid value of member {JsonMemberBaseLanguageName} in {ModConstants.TranslationDataFileName}!");
+
+                customLanguage.BaseLanguage = baseLanguage;
             }
 
             ClearReplacementConfigCaches();
@@ -448,6 +462,35 @@ namespace LanguageAdder
                 DisconnectPopup.Instance.ShowCustom(message);
         }
 
+        public static void SupplementMissingKeysForCurrentCustomLanguage()
+        {
+            if (!IsUsingCustomLanguage)
+                return;
+
+            var existingKeys = LanguageRoot.Properties().ToArray().Select(p => p.Name).ToList();
+
+            existingKeys.Remove(JsonMemberBaseLanguageName);
+
+            var missingKeys = Enum.GetValues<StringNames>().Where(s => !existingKeys.Contains(s.ToString()));
+
+            if (!missingKeys.Any())
+                return;
+
+            foreach (var key in missingKeys)
+            {
+                var translation = TranslationController.Instance.currentLanguage.GetString(key.ToString());
+
+                if (translation == "STRMISS")
+                    translation = "";
+
+                LanguageRoot[key.ToString()] = translation;
+            }
+
+            var newJson = LanguageRoot.ToString(Formatting.Indented);
+
+            File.WriteAllText(CurrentCustomLanguage.TranslationFilePath, newJson);
+        }
+
         private static void CacheReplacementConfig(JArray config)
         {
             ClearReplacementConfigCaches();
@@ -490,14 +533,14 @@ namespace LanguageAdder
 
         public string LanguageName { get; init; }
         public string TranslationFilePath { get; init; }
-        [Obsolete("Unnecessary now. It is English by default.")] public SupportedLangs BaseLanguage { get; init; }
+        public SupportedLangs BaseLanguage { get; internal set; } // initializes when the language is being set for the first time during this session if not provided by constructor
         public string ForceReplacementConfigPath { get; init; }
         public bool ForceTextReplacementEnabled => !ForceReplacementConfigPath.IsNullOrWhiteSpace();
 
         public int LanguageId { get; init; }
         public LanguageButton LanguageButton { get; internal set; }
 
-        public CustomLanguage(string languageName, string filePath, SupportedLangs baseLanguage = SupportedLangs.English, string forceReplacementConfigPath = "")
+        public CustomLanguage(string languageName, string filePath, SupportedLangs baseLanguage, string forceReplacementConfigPath = "")
         {
             LanguageName = languageName;
             TranslationFilePath = filePath;
@@ -508,6 +551,10 @@ namespace LanguageAdder
             AllLanguages.Add(this);
 
             Main.Logger.LogInfo($"Language registered: {LanguageName} {TranslationFilePath} {BaseLanguage.ToString()}: {LanguageId} {forceReplacementConfigPath}");
+        }
+
+        public CustomLanguage(string languageName, string filePath, string forceReplacementConfigPath = "") : this(languageName, filePath, SupportedLangs.English, forceReplacementConfigPath)
+        {
         }
 
         private static int AssignNewId()
@@ -536,4 +583,3 @@ namespace LanguageAdder
         public override int GetHashCode() => LanguageId;
     }
 }
-#pragma warning restore CS0618
