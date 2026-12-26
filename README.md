@@ -206,7 +206,7 @@ Configuration used to replace the texts that are hard-coded in the game, which y
 	{
 		"key": "(\\d+)\\s*seconds?\\s+remaining",
 		"value": "剩余$1秒"
-        "isRegex": true
+		"isRegex": true
 	}
 ]
 ```
