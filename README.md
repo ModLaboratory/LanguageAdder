@@ -140,17 +140,17 @@ The main cofiguration of your custom languages.
 
 ```json
 {
-	"Language1":
-	{
-		"path": ".\\Language_Data\\lang1.lang",
-		"base": "English"
-	},
-	"Language2":
-	{
-		"path": ".\\Language_Data\\lang2.lang",
-		"base": "English",
-		"forceReplacementConfigPath": ".\\Language_Data\\my_force_text_replacement_rule.json"
-	}
+    "Language1":
+    {
+        "path": ".\\Language_Data\\lang1.lang",
+        "base": "English"
+    },
+    "Language2":
+    {
+        "path": ".\\Language_Data\\lang2.lang",
+        "base": "English",
+        "forceReplacementConfigPath": ".\\Language_Data\\my_force_text_replacement_rule.json"
+    }
 }
 ```
 
@@ -199,15 +199,15 @@ Configuration used to replace the texts that are hard-coded in the game, which y
 
 ```json
 [
-	{
-		"key": "Done", 
-		"value": "完成"
-	},
-	{
-		"key": "(\\d+)\\s*seconds?\\s+remaining",
-		"value": "剩余$1秒"
-		"isRegex": true
-	}
+    {
+        "key": "Done", 
+        "value": "完成"
+    },
+    {
+        "key": "(\\d+)\\s*seconds?\\s+remaining",
+        "value": "剩余$1秒"
+        "isRegex": true
+    }
 ]
 ```
 
