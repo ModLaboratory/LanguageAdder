@@ -26,7 +26,7 @@ An example for replacing hard-coded texts:
 
 Get the latest version of the mod from [release page](https://github.com/ModLaboratory/LanguageAdder/releases/latest) and download the file you need.
 
-Normally, you just have to download one of the 2 zip files in the release according to your game version. Steam versions and Epic versions before 2025 of Among Us are 32-bit, but later Epic versions of Among Us (after 2024, at least starting from `v16.1.0`, or also known as `v2025.6.10`) are 64-bit, so you must accordingly choose the `.zip` file to download, otherwise the mod may not work. Then, you just gotta extract the files to the root directory of the game.
+Normally, you just have to download one of the 2 zip files in the release according to your game version. Steam versions before `v19.0` and Epic versions before 2025 of Among Us are 32-bit, but later Epic versions of Among Us (after 2024, at least starting from `v16.1.0`, or aka `v2025.6.10`) and Steam versions from `v19.0` (aka `v2026.9.29`) are 64-bit, so you must accordingly choose the `.zip` file to download, otherwise the mod may not work.
 
 If you have already installed BepInEx for your Among Us, you can directly download the `dll` file and place it under `[GAME_ROOT_DIRECTORY]\BepInEx\plugins\`. If the mod does not work, please try updating the version of BepInEx.
 
