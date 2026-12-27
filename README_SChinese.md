@@ -27,9 +27,9 @@
 从[发布页面](https://github.com/ModLaboratory/LanguageAdder/releases/latest)获取最新版本的模组，并下载你需要的文件。
 
 > [!WARNING]
-> 在下载时请根据您的游戏平台下载对应位数的模组压缩包文件，否则模组会无法启动。Epic版是 64 位，而Steam版依然是 32 位。然而，这并不绝对。您可以判断游戏根目录的 `UnityCrashHandler*.exe` 文件名称末尾确认游戏的位数。未来树懒可能会将Steam版游戏变为64位，因此如果遇到在 Steam 版本游戏更新后模组未被加载，请检查 `\BepInEx\LogOutput.log` 的文件修改日期是否为最近几分钟内以确认 BepInEx 是否成功启动。若成功启动，则是模组自身新版适配问题，请耐心等待适配；若未成功启动，则是 BepInEx 问题。此时您需要在[发布页面](https://github.com/ModLaboratory/LanguageAdder/releases/latest)下载 64 位版。如果您确认 BepInEx 已经成功启动且模组文件已经正确放置于 `\BepInEx\plugins\`，而模组却未加载，您可以开一个 Issue，附上 `\BepInEx\LogOutput.log` 向我反馈。
+> 在下载时请根据您的游戏平台下载对应位数的模组压缩包文件，否则模组会无法启动。Epic版是 64 位，而 Steam 版依然是 32 位。然而，这并不绝对。您可以判断游戏根目录的 `UnityCrashHandler*.exe` 文件名称末尾确认游戏的位数。未来树懒可能会将Steam版游戏变为64位，因此如果遇到在 Steam 版本游戏更新后模组未被加载，请检查 `\BepInEx\LogOutput.log` 的文件修改日期是否为最近几分钟内以确认 BepInEx 是否成功启动。若成功启动，则是模组自身新版适配问题，请耐心等待适配；若未成功启动，则是 BepInEx 问题。此时您需要在[发布页面](https://github.com/ModLaboratory/LanguageAdder/releases/latest)下载 64 位版。如果您确认 BepInEx 已经成功启动且模组文件已经正确放置于 `\BepInEx\plugins\`，而模组却未加载，您可以开一个 Issue，附上 `\BepInEx\LogOutput.log` 向我反馈。
 
-如果你已经为你的Among Us安装了BepInEx，你可以直接下载 `dll` 文件并将其放置在 `[游戏根目录]\BepInEx\plugins\` 下。如果模组无法工作，请尝试更新BepInEx。
+如果你已经为你的 Among Us 安装了 BepInEx，你可以直接下载 `dll` 文件并将其放置在 `[游戏根目录]\BepInEx\plugins\` 下。如果模组无法工作，请尝试更新 BepInEx。
 
 ## 使用方法
 
